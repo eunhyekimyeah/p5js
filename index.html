@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>p5.js Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header>
+    <span class="eyebrow">p5.js Portfolio</span>
+    <h1>김은혜의 작품 모음</h1>
+    <p class="subtitle">도시 풍경과 자화상 — 정적 &amp; 동적 작품 4선</p>
+    <div class="header-line" aria-hidden="true"><span class="diamond"></span></div>
+  </header>
+
+  <div class="col-labels" aria-hidden="true">
+    <span>정적 Static</span>
+    <span>동적 Dynamic</span>
+  </div>
+
+  <main id="projects">
+
+    <article class="cell" data-type="static">
+      <div class="iframe-wrap">
+        <iframe src="sample1/index.html" title="과제 1 — 도시의 황혼"></iframe>
+      </div>
+      <div class="cell-info">
+        <div class="cell-meta">
+          <span class="badge">정적</span>
+          <span class="assignment-num">과제 1</span>
+        </div>
+        <h2>도시의 황혼</h2>
+        <p>빛의 그라데이션으로 표현한 저녁 하늘과 도시 실루엣</p>
+      </div>
+    </article>
+
+    <article class="cell" data-type="dynamic">
+      <div class="iframe-wrap">
+        <iframe src="sample4/index.html" title="과제 4 — 숨쉬는 도시"></iframe>
+      </div>
+      <div class="cell-info">
+        <div class="cell-meta">
+          <span class="badge">동적</span>
+          <span class="assignment-num">과제 4</span>
+        </div>
+        <h2>숨쉬는 도시</h2>
+        <p>낮과 밤을 오가는 하늘 색상 변화 · 스페이스바로 유성우 체험</p>
+      </div>
+    </article>
+
+    <article class="cell" data-type="static">
+      <div class="iframe-wrap">
+        <iframe src="sample2/index.html" title="과제 2 — 나의 자화상"></iframe>
+      </div>
+      <div class="cell-info">
+        <div class="cell-meta">
+          <span class="badge">정적</span>
+          <span class="assignment-num">과제 2</span>
+        </div>
+        <h2>나의 자화상</h2>
+        <p>안경 쓰고 브이 포즈를 취한 자화상</p>
+      </div>
+    </article>
+
+    <article class="cell" data-type="dynamic">
+      <div class="iframe-wrap">
+        <iframe src="sample3/index.html" title="과제 3 — 움직이는 자화상"></iframe>
+      </div>
+      <div class="cell-info">
+        <div class="cell-meta">
+          <span class="badge">동적</span>
+          <span class="assignment-num">과제 3</span>
+        </div>
+        <h2>움직이는 자화상</h2>
+        <p>손 흔들기 · 안경 반짝임 · 표정 변화 · 스페이스바로 볼터치</p>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>Built with <span class="heart">♥</span> using p5.js</p>
+  </footer>
+
+  <script>
+    function setIframeScale() {
+      document.querySelectorAll('.iframe-wrap').forEach(function (wrap) {
+        var scale = wrap.offsetWidth / 600;
+        var iframe = wrap.querySelector('iframe');
+        if (iframe) {
+          iframe.style.transform = 'scale(' + scale + ')';
+        }
+        wrap.style.height = (400 * scale) + 'px';
+      });
+    }
+    document.addEventListener('DOMContentLoaded', setIframeScale);
+    window.addEventListener('resize', setIframeScale);
+  </script>
+
+</body>
+</html>
