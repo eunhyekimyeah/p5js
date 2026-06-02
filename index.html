@@ -3,105 +3,139 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>p5.js Portfolio</title>
+  <title>은혜의 p5.js 스케치북</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Gamja+Flower&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="wrap">
 
-  <header>
-    <span class="eyebrow">p5.js Portfolio</span>
-    <h1>김은혜의 작품 모음</h1>
-    <p class="subtitle">도시 풍경과 자화상 — 정적 &amp; 동적 작품 4선</p>
-    <div class="header-line" aria-hidden="true"><span class="diamond"></span></div>
-  </header>
+    <header>
+      <span class="doodle-star" style="top:-6px;left:14%;transform:rotate(-12deg);">✦</span>
+      <span class="doodle-star" style="top:30px;right:12%;color:var(--crayon-red);transform:rotate(10deg);">✿</span>
+      <p class="kicker">추상화과 자화상 · 정적 &amp; 동적 작품 4선</p>
+      <h1>p5<span class="dot">.</span>js 스케치북</h1>
+      <svg class="underline" viewBox="0 0 340 16" preserveAspectRatio="none">
+        <path d="M4,9 C40,2 70,14 104,8 C140,2 170,14 206,8 C242,2 272,14 336,7" />
+      </svg>
+      <p class="subtitle">20232876 김은혜</p>
+    </header>
 
-  <div class="col-labels" aria-hidden="true">
-    <span>정적 Static</span>
-    <span>동적 Dynamic</span>
+    <div class="grid" id="grid"></div>
+
+    <footer>
+      <p class="line"><b>p5.js</b>로 만들었어요</p>
+    </footer>
+
   </div>
 
-  <main id="projects">
-
-    <article class="cell" data-type="static">
-      <div class="iframe-wrap">
-        <iframe src="sample1/index.html" title="과제 1 — 도시의 황혼"></iframe>
+  <!-- 모달 -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <button class="close" id="closeBtn" aria-label="닫기">✕</button>
+      <div class="m-canvas" id="modalCanvas">
+        <iframe id="modal-iframe" src="" scrolling="no" title="작품 크게 보기"></iframe>
       </div>
-      <div class="cell-info">
-        <div class="cell-meta">
-          <span class="badge">정적</span>
-          <span class="assignment-num">과제 1</span>
-        </div>
-        <h2>도시의 황혼</h2>
-        <p>빛의 그라데이션으로 표현한 저녁 하늘과 도시 실루엣</p>
+      <div class="m-head">
+        <span class="badge" id="mBadge"></span>
+        <h2 id="mTitle"></h2>
       </div>
-    </article>
-
-    <article class="cell" data-type="dynamic">
-      <div class="iframe-wrap">
-        <iframe src="sample4/index.html" title="과제 4 — 숨쉬는 도시"></iframe>
-      </div>
-      <div class="cell-info">
-        <div class="cell-meta">
-          <span class="badge">동적</span>
-          <span class="assignment-num">과제 4</span>
-        </div>
-        <h2>숨쉬는 도시</h2>
-        <p>낮과 밤을 오가는 하늘 색상 변화 · 스페이스바로 유성우 체험</p>
-      </div>
-    </article>
-
-    <article class="cell" data-type="static">
-      <div class="iframe-wrap">
-        <iframe src="sample2/index.html" title="과제 2 — 나의 자화상"></iframe>
-      </div>
-      <div class="cell-info">
-        <div class="cell-meta">
-          <span class="badge">정적</span>
-          <span class="assignment-num">과제 2</span>
-        </div>
-        <h2>나의 자화상</h2>
-        <p>안경 쓰고 브이 포즈를 취한 자화상</p>
-      </div>
-    </article>
-
-    <article class="cell" data-type="dynamic">
-      <div class="iframe-wrap">
-        <iframe src="sample3/index.html" title="과제 3 — 움직이는 자화상"></iframe>
-      </div>
-      <div class="cell-info">
-        <div class="cell-meta">
-          <span class="badge">동적</span>
-          <span class="assignment-num">과제 3</span>
-        </div>
-        <h2>움직이는 자화상</h2>
-        <p>손 흔들기 · 안경 반짝임 · 표정 변화 · 스페이스바로 볼터치</p>
-      </div>
-    </article>
-
-  </main>
-
-  <footer>
-    <p>Built with <span class="heart">♥</span> using p5.js</p>
-  </footer>
+      <p class="m-desc" id="mDesc"></p>
+      <div class="hint" id="mHint"></div>
+    </div>
+  </div>
 
   <script>
-    function setIframeScale() {
-      document.querySelectorAll('.iframe-wrap').forEach(function (wrap) {
-        var scale = wrap.offsetWidth / 600;
-        var iframe = wrap.querySelector('iframe');
-        if (iframe) {
-          iframe.style.transform = 'scale(' + scale + ')';
-        }
-        wrap.style.height = (400 * scale) + 'px';
+    var WORKS = [
+      { src:'sample1/index.html', type:'static',  hw:'과제 1', title:'도시의 새벽',
+        desc:'색의 그라데이션이 돋보이는 새벽 도시 풍경' },
+      { src:'sample4/index.html', type:'dynamic', hw:'과제 4', title:'숨쉬는 도시',
+        desc:'캔버스 클릭 후 스페이스 바를 꾹 눌러보세요', hint:'유성우가 쏟아져요' },
+      { src:'sample2/index.html', type:'static',  hw:'과제 2', title:'자화상',
+        desc:'안경 쓰고 브이 포즈를 취한 자화상' },
+      { src:'sample3/index.html', type:'dynamic', hw:'과제 3', title:'움직이는 자화상',
+        desc:'마우스 클릭과 스페이스 바를 눌러 보세요', hint:'볼터치가 붉게 피어요' },
+    ];
+
+    // 카드 생성
+    var grid = document.getElementById('grid');
+    WORKS.forEach(function(w, i) {
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML =
+        '<div class="tape"></div>' +
+        '<div class="frame">' +
+          '<div class="canvas-holder" id="holder-' + i + '">' +
+            '<iframe src="' + w.src + '" title="' + w.title + '" scrolling="no"></iframe>' +
+          '</div>' +
+          '<span class="peek">크게 보기 →</span>' +
+        '</div>' +
+        '<div class="caption">' +
+          '<div class="meta">' +
+            '<span class="badge ' + w.type + '">' + (w.type === 'static' ? '정적' : '동적') + '</span>' +
+            '<span class="hw">' + w.hw + '</span>' +
+          '</div>' +
+          '<h3>' + w.title + '</h3>' +
+          '<p>' + w.desc + '</p>' +
+        '</div>';
+      card.addEventListener('click', (function(work){ return function(){ openModal(work); }; })(w));
+      grid.appendChild(card);
+    });
+
+    // iframe 스케일 조정
+    function scaleIframes() {
+      document.querySelectorAll('.canvas-holder').forEach(function(holder) {
+        var iframe = holder.querySelector('iframe');
+        if (!iframe) return;
+        var scale = holder.offsetWidth / 600;
+        iframe.style.transform = 'scale(' + scale + ')';
+        holder.style.height = (400 * scale) + 'px';
       });
     }
-    document.addEventListener('DOMContentLoaded', setIframeScale);
-    window.addEventListener('resize', setIframeScale);
+    function scaleModalIframe() {
+      var mCanvas = document.getElementById('modalCanvas');
+      if (!mCanvas) return;
+      var iframe = mCanvas.querySelector('iframe');
+      if (!iframe) return;
+      var scale = mCanvas.offsetWidth / 600;
+      iframe.style.transform = 'scale(' + scale + ')';
+      mCanvas.style.height = (400 * scale) + 'px';
+    }
+
+    document.addEventListener('DOMContentLoaded', scaleIframes);
+    window.addEventListener('resize', function() { scaleIframes(); scaleModalIframe(); });
+
+    // 모달
+    var overlay = document.getElementById('overlay');
+    var modalIframe = document.getElementById('modal-iframe');
+
+    function openModal(w) {
+      document.getElementById('mBadge').textContent = w.type === 'static' ? '정적' : '동적';
+      document.getElementById('mBadge').className = 'badge ' + w.type;
+      document.getElementById('mTitle').textContent = w.title;
+      document.getElementById('mDesc').textContent = w.desc;
+      var hint = document.getElementById('mHint');
+      if (w.type === 'dynamic') {
+        hint.innerHTML = '<span class="key">SPACE</span> 캔버스 클릭 후 스페이스바를 누르면 ' + w.hint + '!';
+      } else {
+        hint.innerHTML = '<span class="key">정적</span> 움직임 없이 완성된 그림이에요';
+      }
+      modalIframe.src = w.src;
+      overlay.classList.add('open');
+      setTimeout(scaleModalIframe, 60);
+    }
+
+    function closeModal() {
+      modalIframe.src = '';
+      overlay.classList.remove('open');
+    }
+
+    document.getElementById('closeBtn').addEventListener('click', closeModal);
+    overlay.addEventListener('click', function(e) { if (e.target === overlay) closeModal(); });
+    window.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
   </script>
 
 </body>
